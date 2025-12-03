@@ -20,10 +20,22 @@
 
 <div class="login-box">
     <h2>Company Attendance Systems</h2>
+    
+    <div style="margin-bottom: 15px; text-align: center;">
+        <label style="font-size: 14px; color: #666;">
+            <input type="checkbox" id="usePIN" onchange="togglePINMode()" style="margin-right: 8px;">
+            Use PIN Login
+        </label>
+    </div>
+    
     <input type="text" id="adminName" placeholder="Admin Name">
-    <input type="password" id="adminPass" placeholder="Password">
+    <input type="password" id="adminPass" placeholder="Password" style="display: block;">
+    <input type="password" id="adminPIN" placeholder="Enter 4-digit PIN" style="display: none; margin-top: 8px;" maxlength="4">
 
     <button onclick="login()">Login</button>
+    <p style="font-size: 12px; color: #999; margin-top: 12px; text-align: center;">
+        <a href="#" onclick="setupPIN(); return false;" style="color: #667eea; text-decoration: none;">Setup PIN</a>
+    </p>
 </div>
 
 <script src="script.js"></script>

@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <!-- PDF Export Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Excel Export Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
 </head>
 <body>
 <div class="navbar">
@@ -23,6 +27,9 @@
     <button onclick="showWeekly()">Weekly Report</button>
     <button onclick="showMonthly(30)">Monthly Report (1 Month)</button>
     <button onclick="showMonthly(60)">Monthly Report (2 Months)</button>
+    <button onclick="exportToCSV()">Export to CSV</button>
+    <button onclick="exportToExcel()">Export to Excel</button>
+    <button onclick="exportToPDF()">Export to PDF</button>
 </div>
 
 <div id="reportArea"></div>

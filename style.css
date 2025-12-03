@@ -2,18 +2,52 @@
     box-sizing: border-box;
 }
 
+:root {
+    /* Light Mode - Default */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-light: #999999;
+    --border-color: #e0e0e0;
+    --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    --navbar-bg: linear-gradient(135deg, #38478a 0%, #a586c4 50%, #5b0864 100%);
+    --button-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --input-border: #e0e0e0;
+    --input-focus: #4153a3;
+    --table-border: #fafafa;
+}
+
+body.dark-mode {
+    /* Dark Mode */
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --text-light: #808080;
+    --border-color: #404040;
+    --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    --navbar-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    --button-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --input-border: #404040;
+    --input-focus: #667eea;
+    --table-border: #2d2d2d;
+}
+
 body {
     font-family:serif;
     text-align: center;
-    background: #ffffff;
+    background: var(--bg-primary);
     padding: 15px;
     min-height: 100vh;
     margin: 0;
     font-size: 16px;
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 h2 {
-    color: #333;
+    color: var(--text-primary);
     font-size: 28px;
     margin: 20px 0 15px 0;
 }
@@ -23,18 +57,18 @@ h2 {
     max-width: 350px;
     margin: 40px auto;
     padding: 20px;
-    background: white;
+    background: var(--bg-secondary);
     border-radius: 5px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--box-shadow);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
+    border: 1px solid var(--border-color);
 }
 
 .login-box h2 {
-    color: #333;
+    color: var(--text-primary);
     font-size: 24px;
 }
 
@@ -60,20 +94,32 @@ input {
     max-width: 300px;
     padding: 12px;
     margin: 8px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--input-border);
     border-radius: 4px;
     font-size: 14px;
     transition: border-color 0.3s;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+input[type="checkbox"] {
+    width: auto;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    cursor: pointer;
+    background: transparent;
 }
 
 input:focus {
     outline: none;
-    border-color: #4153a3;
+    border-color: var(--input-focus);
 }
 
 button {
     padding: 12px 20px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--button-gradient);
     color: white;
     border: none;
     border-radius: 4px;
@@ -88,6 +134,49 @@ button:hover {
     box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
 }
 
+/* Theme toggle button */
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    transition: all 0.3s;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.report-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0 30px 0;
+}
+
+.report-btns button {
+    padding: 10px 16px;
+    font-size: 13px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.report-btns button:nth-child(4) {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.report-btns button:nth-child(5) {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+}
+
+.report-btns button:nth-child(6) {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+}
+
 .present { background: lightgreen; color: #0a7a0a; }
 .absent { background: #ff0000; color: #7a0a0a; }
 
@@ -96,7 +185,7 @@ button:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(135deg, #38478a 0%, #a586c4 50%, #5b0864 100%);
+    background: var(--navbar-bg);
     color: white;
     padding: 12px 15px;
     border-radius: 5px;
@@ -105,7 +194,7 @@ button:hover {
     max-width: 1100px;
     gap: 12px;
     flex-wrap: wrap;
-    
+    transition: background 0.3s;
 }
 
 .navbar .nav-left {
@@ -195,9 +284,10 @@ button:hover {
     gap: 12px;
     margin-bottom: 14px;
     flex-wrap: wrap;
-    background: white;
+    background: var(--bg-secondary);
     padding: 12px;
     border-radius: 5px;
+    border: 1px solid var(--border-color);
 }
 
 .attendance-controls .left-controls {
@@ -211,9 +301,11 @@ button:hover {
 .attendance-controls input[type="text"] {
     padding: 8px 10px;
     border-radius: 4px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--input-border);
     font-size: 14px;
     transition: border-color 0.3s;
+    background: var(--bg-primary);
+    color: var(--text-primary);
 }
 
 .attendance-controls input:focus {
@@ -245,14 +337,15 @@ button:hover {
 }
 
 .emp-card {
-    background: white;
+    background: var(--bg-secondary);
     padding: 12px;
     border-radius: 5px;
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    box-shadow: var(--box-shadow);
     display: flex;
     flex-direction: column;
     gap: 8px;
     transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--border-color);
 }
 
 .emp-card:hover {
@@ -260,8 +353,11 @@ button:hover {
     box-shadow: 0 6px 20px rgba(102, 126, 234, 0.25);
 }
 
-.emp-card .emp-name { font-weight: 700; font-size: 15px; color: #333; }
-.emp-card .emp-id { font-size: 12px; color: #999; }
+.emp-card .emp-name { font-weight: 700; font-size: 15px; color: var(--text-primary); }
+.emp-card .emp-id { font-size: 12px; color: var(--text-secondary); }
+.emp-card .emp-dept { font-size: 12px; color: var(--text-secondary); }
+.emp-card .emp-role { font-size: 12px; color: var(--text-secondary); }
+.emp-card .emp-join { font-size: 12px; color: var(--text-light); }
 
 .status-badge {
     display: inline-block;
