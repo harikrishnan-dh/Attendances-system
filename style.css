@@ -19,10 +19,10 @@ h2 {
 }
 
 .login-box, .form-box, .menu-box {
-    width: 90%;
-    max-width: 400px;
-    margin: 50px auto;
-    padding: 25px;
+    width: 85%;
+    max-width: 350px;
+    margin: 40px auto;
+    padding: 20px;
     background: white;
     border-radius: 5px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
@@ -326,46 +326,51 @@ button:hover {
 /* Mobile Screens (max 767px) */
 @media (max-width: 767px) {
     body {
-        padding: 10px;
+        padding: 8px;
     }
 
     h2 {
-        font-size: 20px;
+        font-size: 22px;
         margin: 15px 0 10px 0;
     }
 
     .login-box, .form-box, .menu-box {
         max-width: 100%;
         width: 100%;
-        padding: 15px;
+        padding: 20px 15px;
+        margin: 30px auto;
     }
 
     .login-box h2 {
-        font-size: 20px;
+        font-size: 22px;
     }
 
     input {
         width: 100%;
         max-width: 100%;
-        padding: 10px;
+        padding: 12px;
+        font-size: 16px;
+        margin: 10px 0;
     }
 
     button {
-        padding: 10px 16px;
-        font-size: 13px;
+        padding: 12px 20px;
+        font-size: 14px;
+        width: 100%;
+        margin: 10px 0;
     }
 
     /* Navbar - Stack on mobile */
     .navbar {
         flex-wrap: wrap;
-        padding: 8px 10px;
+        padding: 10px 8px;
         margin: 10px auto 12px auto;
         gap: 8px;
     }
 
     .navbar .nav-left {
         width: 100%;
-        font-size: 16px;
+        font-size: 18px;
         text-align: center;
         order: 1;
     }
@@ -376,19 +381,25 @@ button:hover {
         gap: 4px;
         order: 3;
         margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
     }
 
     .navbar .nav-center a,
     .navbar .nav-center button {
-        padding: 6px 8px;
-        font-size: 9px;
-        flex: 1 1 auto;
+        padding: 8px 6px;
+        font-size: 11px;
+        flex: 1 1 calc(50% - 2px);
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .navbar .nav-right {
         width: 100%;
         text-align: center;
-        font-size: 12px;
+        font-size: 13px;
         order: 2;
     }
 
@@ -396,82 +407,137 @@ button:hover {
     .attendance-controls {
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
-        padding: 8px;
+        gap: 10px;
+        padding: 12px;
     }
 
     .attendance-controls .left-controls {
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
     }
 
     .attendance-controls input[type="date"],
     .attendance-controls input[type="text"] {
         width: 100%;
+        font-size: 14px;
     }
 
     .bulk-buttons {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
     }
 
     .bulk-buttons button {
         margin-left: 0;
         width: 100%;
+        padding: 12px 10px;
+        font-size: 12px;
     }
 
     /* Employee grid */
     .emp-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
     }
 
     .emp-card {
-        padding: 10px;
+        padding: 12px;
     }
 
-    .emp-card .emp-name { font-size: 14px; }
-    .emp-card .emp-id { font-size: 11px; }
+    .emp-card .emp-name { font-size: 15px; }
+    .emp-card .emp-id { font-size: 12px; }
 
     .actions button {
-        padding: 6px 4px;
-        font-size: 11px;
+        padding: 8px 6px;
+        font-size: 12px;
     }
 }
 
 /* Small Mobile (max 480px) */
 @media (max-width: 480px) {
     body {
-        padding: 8px;
+        padding: 6px;
     }
 
     h2 {
-        font-size: 18px;
+        font-size: 20px;
         margin: 12px 0 8px 0;
     }
 
     .login-box, .form-box, .menu-box {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    input {
         padding: 12px;
+        font-size: 16px;
+        margin: 8px 0;
+    }
+
+    button {
+        padding: 12px 16px;
+        font-size: 13px;
+        width: 100%;
     }
 
     .navbar {
-        padding: 6px 8px;
+        padding: 8px 6px;
+        margin: 8px auto 10px auto;
     }
 
     .navbar .nav-left {
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .navbar .nav-center a,
     .navbar .nav-center button {
-        padding: 5px 6px;
-        font-size: 8px;
-        flex: 0 0 calc(50% - 4px);
+        padding: 7px 4px;
+        font-size: 10px;
+        flex: 0 0 calc(50% - 2px);
+        min-height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
+    .navbar .nav-right {
+        font-size: 12px;
+    }
+
+    /* Form and inputs */
+    .attendance-controls {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .attendance-controls input[type="date"],
+    .attendance-controls input[type="text"] {
+        font-size: 16px;
+    }
+
+    .bulk-buttons button {
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+
+    /* Employee grid - single column */
     .emp-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .emp-card {
+        padding: 12px;
+    }
+
+    .emp-card .emp-name { font-size: 14px; }
+    .emp-card .emp-id { font-size: 11px; }
+
+    .actions button {
+        padding: 8px 4px;
+        font-size: 11px;
     }
 }
 
