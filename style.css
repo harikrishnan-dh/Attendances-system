@@ -3,28 +3,34 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family:serif;
     text-align: center;
-    background: #f5f7fa;
+    background: #ffffff;
     padding: 15px;
     min-height: 100vh;
     margin: 0;
+    font-size: 16px;
 }
 
 h2 {
-    color: #fff;
+    color: #333;
     font-size: 28px;
     margin: 20px 0 15px 0;
 }
 
 .login-box, .form-box, .menu-box {
-    width: 100%;
+    width: 90%;
     max-width: 400px;
-    margin: 20px auto;
+    margin: 50px auto;
     padding: 25px;
     background: white;
     border-radius: 5px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
 }
 
 .login-box h2 {
@@ -36,7 +42,7 @@ h2 {
     display: block;
     margin: 10px 0;
     padding: 12px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #667eea 0%, black  100%);
     color: white;
     border-radius: 4px;
     text-decoration: none;
@@ -46,7 +52,7 @@ h2 {
 
 .menu-box a:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 6px 15px rgba(4, 48, 245, 0.4);
 }
 
 input {
@@ -62,7 +68,7 @@ input {
 
 input:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #4153a3;
 }
 
 button {
@@ -82,15 +88,15 @@ button:hover {
     box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
 }
 
-.present { background: #d4ffd4; color: #0a7a0a; }
-.absent { background: #ffd4d4; color: #7a0a0a; }
+.present { background: lightgreen; color: #0a7a0a; }
+.absent { background: #ff0000; color: #7a0a0a; }
 
 /* Navbar styles - Attractive gradient */
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background: linear-gradient(135deg, #38478a 0%, #a586c4 50%, #5b0864 100%);
     color: white;
     padding: 12px 15px;
     border-radius: 5px;
@@ -99,11 +105,12 @@ button:hover {
     max-width: 1100px;
     gap: 12px;
     flex-wrap: wrap;
+    
 }
 
 .navbar .nav-left {
     font-weight: 800;
-    font-size: 18px;
+    font-size: 20px;
     letter-spacing: 1px;
     white-space: nowrap;
 }
@@ -119,9 +126,15 @@ button:hover {
 }
 
 .navbar .nav-right {
-    font-size: 13px;
+    font-size: 15px;
     opacity: 0.95;
     white-space: nowrap;
+    text-decoration: none;
+}
+
+.navbar .nav-right a {
+    text-decoration: none;
+    color: white;
 }
 
 /* Navigation links inside navbar */
@@ -134,7 +147,7 @@ button:hover {
     border-radius: 4px;
     cursor: pointer;
     text-decoration: none;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
     transition: all 0.3s;
     white-space: nowrap;
