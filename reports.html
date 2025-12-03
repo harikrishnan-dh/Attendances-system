@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="nav-left">
+        <span id="companyNameNav">Attendance Reports</span>
+    </div>
+    <div class="nav-center" id="navMenu"></div>
+    <div class="nav-right">
+        <span id="adminNameNav"></span>
+    </div>
+</div>
+
+<h2>Attendance Reports</h2>
+
+<div class="report-btns">
+    <button onclick="showWeekly()">Weekly Report</button>
+    <button onclick="showMonthly(30)">Monthly Report (1 Month)</button>
+    <button onclick="showMonthly(60)">Monthly Report (2 Months)</button>
+</div>
+
+<div id="reportArea"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

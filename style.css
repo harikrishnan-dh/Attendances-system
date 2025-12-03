@@ -1,0 +1,464 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    background: #f5f7fa;
+    padding: 15px;
+    min-height: 100vh;
+    margin: 0;
+}
+
+h2 {
+    color: #fff;
+    font-size: 28px;
+    margin: 20px 0 15px 0;
+}
+
+.login-box, .form-box, .menu-box {
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.login-box h2 {
+    color: #333;
+    font-size: 24px;
+}
+
+.menu-box a {
+    display: block;
+    margin: 10px 0;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-box a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+}
+
+input {
+    width: 90%;
+    max-width: 300px;
+    padding: 12px;
+    margin: 8px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+}
+
+.present { background: #d4ffd4; color: #0a7a0a; }
+.absent { background: #ffd4d4; color: #7a0a0a; }
+
+/* Navbar styles - Attractive gradient */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin: 12px auto 15px auto;
+    width: 95%;
+    max-width: 1100px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.navbar .nav-left {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.navbar .nav-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 300px;
+    flex-wrap: wrap;
+}
+
+.navbar .nav-right {
+    font-size: 13px;
+    opacity: 0.95;
+    white-space: nowrap;
+}
+
+/* Navigation links inside navbar */
+.navbar .nav-center a,
+.navbar .nav-center button {
+    padding: 7px 11px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.navbar .nav-center a:hover,
+.navbar .nav-center button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.navbar .nav-center a.active {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border-color: #28a745;
+    font-weight: 700;
+}
+
+.navbar .nav-center button.logout-btn {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    border-color: #dc3545;
+}
+
+.navbar .nav-center button.logout-btn:hover {
+    background: linear-gradient(135deg, #c82333 0%, #e63946 100%);
+}
+
+.dashboard-content {
+    width: 95%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Attendance page styles */
+.attendance-container {
+    width: 95%;
+    max-width: 1000px;
+    margin: 10px auto;
+    text-align: left;
+}
+
+.attendance-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    background: white;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+.attendance-controls .left-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.attendance-controls input[type="date"],
+.attendance-controls input[type="text"] {
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 2px solid #e0e0e0;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.attendance-controls input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+#attendanceSummary {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+    text-align: right;
+}
+
+.bulk-buttons button {
+    margin-left: 6px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+}
+
+.emp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.emp-card {
+    background: white;
+    padding: 12px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.emp-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.25);
+}
+
+.emp-card .emp-name { font-weight: 700; font-size: 15px; color: #333; }
+.emp-card .emp-id { font-size: 12px; color: #999; }
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+}
+.status-present { background: #d4ffd4; color: #0a7a0a; }
+.status-absent { background: #ffd4d4; color: #7a0a0a; }
+.status-none { background: #f0f0f0; color: #999; }
+
+.actions { display:flex; gap:8px; }
+.actions button {
+    flex: 1;
+    padding: 8px 6px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+.actions .present-btn { background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; }
+.actions .absent-btn { background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%); color: white; }
+
+/* RESPONSIVE DESIGN */
+
+/* Tablet and Medium Screens (768px - 1024px) */
+@media (max-width: 1024px) {
+    body {
+        padding: 12px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .navbar {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .navbar .nav-left {
+        font-size: 16px;
+    }
+
+    .navbar .nav-center {
+        min-width: 250px;
+        gap: 5px;
+    }
+
+    .navbar .nav-center a,
+    .navbar .nav-center button {
+        padding: 6px 10px;
+        font-size: 10px;
+    }
+
+    .emp-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+/* Mobile Screens (max 767px) */
+@media (max-width: 767px) {
+    body {
+        padding: 10px;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin: 15px 0 10px 0;
+    }
+
+    .login-box, .form-box, .menu-box {
+        max-width: 100%;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .login-box h2 {
+        font-size: 20px;
+    }
+
+    input {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    button {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    /* Navbar - Stack on mobile */
+    .navbar {
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        margin: 10px auto 12px auto;
+        gap: 8px;
+    }
+
+    .navbar .nav-left {
+        width: 100%;
+        font-size: 16px;
+        text-align: center;
+        order: 1;
+    }
+
+    .navbar .nav-center {
+        width: 100%;
+        min-width: 100%;
+        gap: 4px;
+        order: 3;
+        margin-top: 8px;
+    }
+
+    .navbar .nav-center a,
+    .navbar .nav-center button {
+        padding: 6px 8px;
+        font-size: 9px;
+        flex: 1 1 auto;
+    }
+
+    .navbar .nav-right {
+        width: 100%;
+        text-align: center;
+        font-size: 12px;
+        order: 2;
+    }
+
+    /* Attendance controls */
+    .attendance-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .attendance-controls .left-controls {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .attendance-controls input[type="date"],
+    .attendance-controls input[type="text"] {
+        width: 100%;
+    }
+
+    .bulk-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .bulk-buttons button {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    /* Employee grid */
+    .emp-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+    }
+
+    .emp-card {
+        padding: 10px;
+    }
+
+    .emp-card .emp-name { font-size: 14px; }
+    .emp-card .emp-id { font-size: 11px; }
+
+    .actions button {
+        padding: 6px 4px;
+        font-size: 11px;
+    }
+}
+
+/* Small Mobile (max 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    h2 {
+        font-size: 18px;
+        margin: 12px 0 8px 0;
+    }
+
+    .login-box, .form-box, .menu-box {
+        padding: 12px;
+    }
+
+    .navbar {
+        padding: 6px 8px;
+    }
+
+    .navbar .nav-left {
+        font-size: 14px;
+    }
+
+    .navbar .nav-center a,
+    .navbar .nav-center button {
+        padding: 5px 6px;
+        font-size: 8px;
+        flex: 0 0 calc(50% - 4px);
+    }
+
+    .emp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

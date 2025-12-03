@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="nav-left">
+        <span id="companyNameNav">Daily Attendance</span>
+    </div>
+    <div class="nav-center" id="navMenu"></div>
+    <div class="nav-right">
+        <span id="adminNameNav"></span>
+    </div>
+</div>
+
+</div>
+
+<div class="attendance-container">
+    <div class="attendance-controls">
+        <div class="left-controls">
+            <label for="attendanceDate">Date</label>
+            <input type="date" id="attendanceDate">
+            <input type="text" id="searchEmp" placeholder="Search employee...">
+        </div>
+        <div class="right-controls">
+            <div id="attendanceSummary">Present: 0 • Absent: 0 • Not marked: 0</div>
+            <div class="bulk-buttons">
+                <button id="markAllPresent">Mark All Present</button>
+                <button id="markAllAbsent">Mark All Absent</button>
+            </div>
+        </div>
+    </div>
+
+    <h2>Daily Attendance</h2>
+
+    <div id="attendanceGrid" class="emp-grid"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
